@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bike Shop</title>
+</head>
+<body>
+    <h1>Bike Shop</h1>
+    <h2>Our bikes</h2>
+    <ul>
+        {% for bike in bikes %}
+        <li><a href="{% url 'bike_detail' bike.pk %}">{{ bike.name }}</a></li>
+        {% empty %}
+        <li>No bikes yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

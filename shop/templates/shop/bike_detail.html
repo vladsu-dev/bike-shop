@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ bike.name }}</title>
+</head>
+<body>
+    <h2>{{ bike.name }}</h2>
+    <p>frame: {{ bike.frame.color }}</p>
+    <p>tires: {{ bike.tire.type }}</p>
+    <p>seat: {{ bike.seat.color }}</p>
+    <p>basket: {{ bike.has_basket|yesno:"yes,no" }}</p>
+    <p>description: {{ bike.description }}</p>
+    {% if available %}
+    <form method="post" action="">
+        {% csrf_token %}
+        <p><label for="id_name">your name: </label><input id="id_name" type="text" name="name"></p>
+        <p><label for="id_surname">your surname: </label><input id="id_surname" type="text" name="surname"></p>
+        <p><label for="id_phone_number">your phone number: </label><input id="id_phone_number" type="text" name="phone_number"></p>
+        <input type="submit" value="Order">
+    </form>
+    {% else %}
+    <p><b>Unfortunately, this bike is currently not available</b></p>
+    {% endif %}
+</body>
+</html>
